@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>HIVE Operations</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">⬡</span> HIVE</div>
+      <p class="eyebrow">BUSINESS OPERATIONS</p>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="muted" id="authDescription">Sign in to your workspace.</p>
+      <form id="authForm">
+        <div id="companyField" class="field hidden">
+          <label for="company">Company name</label>
+          <input id="company" name="company" maxlength="100" autocomplete="organization">
+        </div>
+        <div id="nameField" class="field hidden">
+          <label for="name">Your name</label>
+          <input id="name" name="name" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" maxlength="254" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" minlength="10" required autocomplete="current-password">
+          <small>Use at least 10 characters.</small>
+        </div>
+        <button class="button primary full" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">New to HIVE? <button type="button" id="switchAuth">Create an account</button></p>
+      <p class="message" id="authMessage" role="status"></p>
+    </div>
+  </div>
+
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#"> <span class="brand-mark">⬡</span> HIVE</a>
+      <p class="eyebrow side-eyebrow">BUSINESS OPERATIONS</p>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="tasks">☷ <span>Tasks</span></button>
+        <button class="nav-link" data-page="team">♙ <span>Team</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="workspace-label">WORKSPACE</div>
+        <div id="sideCompany" class="workspace-name">Your company</div>
+        <button id="logoutButton" class="logout-button">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WORKSPACE OVERVIEW</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="user-chip"><span class="avatar" id="avatar">H</span><span id="userName">User</span></div>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome-row">
+          <div><h2>Good to have you here.</h2><p class="muted">Here's what's happening in your workspace.</p></div>
+          <button class="button primary" id="newTaskShortcut">＋ New task</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">TOTAL TASKS</span><strong id="totalCount">0</strong><span class="stat-foot">In this workspace</span></article>
+          <article class="stat-card"><span class="stat-label">COMPLETED</span><strong id="completedCount">0</strong><span class="stat-foot">Finished tasks</span></article>
+          <article class="stat-card"><span class="stat-label">NEEDS ATTENTION</span><strong id="openCount">0</strong><span class="stat-foot">Still to do</span></article>
+          <article class="stat-card"><span class="stat-label">COMPLETION</span><strong id="completionRate">0%</strong><span class="stat-foot">Overall progress</span></article>
+        </div>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Recent tasks</h2><p class="muted">The latest work in your company.</p></div><button class="text-button" data-go="tasks">View all</button></div>
+          <div id="recentTasks" class="task-list"></div>
+        </section>
+      </section>
+
+      <section id="tasksPage" class="page hidden">
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Task management</h2><p class="muted">Create, assign, and track company work.</p></div></div>
+          <form id="taskForm" class="task-form">
+            <input id="taskTitle" maxlength="160" placeholder="What needs to get done?" required>
+            <input id="taskAssignee" maxlength="80" placeholder="Assign to (optional)">
+            <button class="button primary" type="submit">Add task</button>
+          </form>
+          <div id="allTasks" class="task-list"></div>
+        </div>
+      </section>
+
+      <section id="teamPage" class="page hidden">
+        <div class="panel">
+          <h2>Team</h2>
+          <p class="muted">Your workspace is separated from other companies. Team invitations and roles are planned for a later version.</p>
+          <div class="info-card"><span class="info-icon">♙</span><div><strong id="teamCompany">Your company</strong><p class="muted">Workspace owner: <span id="teamOwner">User</span></p></div></div>
+        </div>
+      </section>
+      <footer>HIVE Operations <span>·</span> Work, in sync.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

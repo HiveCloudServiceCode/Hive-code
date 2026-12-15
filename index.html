@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>HIVE Code</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">⬡</span> HIVE</div>
+      <p class="eyebrow">PRIVATE CODE STORAGE</p>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="muted" id="authDescription">Sign in to your workspace.</p>
+      <form id="authForm">
+        <div id="companyField" class="field hidden">
+          <label for="company">Workspace name</label>
+          <input id="company" name="company" maxlength="100" autocomplete="organization">
+        </div>
+        <div id="nameField" class="field hidden">
+          <label for="name">Your name</label>
+          <input id="name" name="name" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" maxlength="254" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" minlength="10" required autocomplete="current-password">
+          <small>Use at least 10 characters.</small>
+        </div>
+        <button class="button primary full" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">New to HIVE? <button type="button" id="switchAuth">Create an account</button></p>
+      <p class="message" id="authMessage" role="status"></p>
+    </div>
+  </div>
+
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#"> <span class="brand-mark">⬡</span> HIVE</a>
+      <p class="eyebrow side-eyebrow">PRIVATE CODE STORAGE</p>
+      <nav><button class="nav-link active" type="button"><span>▤</span><span>Projects</span></button></nav>
+      <div class="sidebar-bottom">
+        <div class="workspace-label">ACCOUNT</div>
+        <div id="sideCompany" class="workspace-name">Your company</div>
+        <button id="logoutButton" class="logout-button">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h1 id="pageTitle">Projects</h1>
+        </div>
+        <div class="user-chip"><span class="avatar" id="avatar">H</span><span id="userName">User</span></div>
+      </header>
+
+      <section id="projectsPage" class="page">
+        <div class="welcome-row">
+          <div><h2>Your code projects</h2><p class="muted">Private by default. Share access with registered users when you choose.</p></div>
+        </div>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Projects</h2><p class="muted">Create a project to organize files and folders.</p></div></div>
+          <form id="newProjectForm" class="inline-form">
+            <input id="projectName" maxlength="100" placeholder="Project name" required>
+            <button class="button primary" type="submit">＋ New project</button>
+          </form>
+          <div id="projectList" class="project-list"></div>
+        </section>
+
+        <section id="projectWorkspace" class="panel hidden">
+          <div class="panel-heading project-heading">
+            <div><h2 id="selectedProjectName"></h2><p id="projectAccess" class="muted"></p></div>
+            <button id="deleteProject" class="danger-button hidden" type="button">Delete project</button>
+          </div>
+          <div class="workspace-toolbar">
+            <form id="newEntryForm" class="inline-form">
+              <input id="entryName" maxlength="100" placeholder="File or folder name" required>
+              <select id="entryType" aria-label="New item type">
+                <option value="file">File</option>
+                <option value="folder">Folder</option>
+              </select>
+              <select id="entryParent" aria-label="Parent folder">
+                <option value="">Project root</option>
+              </select>
+              <button id="createEntry" class="button primary" type="submit">＋ Add</button>
+            </form>
+            <details id="sharePanel" class="share-panel hidden">
+              <summary>Manage access</summary>
+              <form id="shareForm" class="inline-form">
+                <input id="shareEmail" type="email" placeholder="Registered user's email" required>
+                <select id="shareRole" aria-label="Access level">
+                  <option value="read">Can view</option>
+                  <option value="write">Can edit</option>
+                </select>
+                <button class="button primary" type="submit">Share</button>
+              </form>
+              <div id="shareList" class="share-list"></div>
+            </details>
+          </div>
+          <div class="code-workspace">
+            <aside class="file-pane">
+              <div class="file-pane-heading">FILES</div>
+              <div id="fileTree" class="file-tree"></div>
+            </aside>
+            <section class="editor-pane">
+              <div class="editor-toolbar">
+                <span id="activeFileName">Select a file to view or edit</span>
+                <div>
+                  <button id="deleteFile" class="danger-button hidden" type="button">Delete</button>
+                  <button id="saveFile" class="button primary" type="button" disabled>Save</button>
+                </div>
+              </div>
+              <textarea id="codeEditor" aria-label="Code editor" spellcheck="false" disabled placeholder="Choose a file from the project tree. Files are stored as text and are never executed."></textarea>
+              <p id="editorStatus" class="editor-status" aria-live="polite"></p>
+            </section>
+          </div>
+        </section>
+      </section>
+      <footer>HIVE Code <span>·</span> Your code, in your control.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
